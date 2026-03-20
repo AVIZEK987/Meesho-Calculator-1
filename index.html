@@ -1,0 +1,330 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meesho Seller Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-gray-50 p-4 sm:p-8 font-sans text-gray-800">
+    
+    <div class="max-w-5xl mx-auto space-y-6">
+        
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 text-center">
+            <h1 class="text-3xl font-bold text-pink-600 mb-2">🛒 Meesho Seller Calculator</h1>
+            <p class="text-gray-500">Apnar Product er Sothik Bikrir Dam, Profit ar Charges er Hisab (Current Data)</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            
+            <div class="lg:col-span-5 space-y-6">
+                
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                    <h2 class="text-xl font-semibold mb-4 text-gray-800 border-b pb-2">📦 Product Details</h2>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Product er Kenar Dam (₹)</label>
+                            <input type="number" id="purchasePrice" value="" placeholder="E.g. 150" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-pink-500 outline-none">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Category (Bivag)</label>
+                            <select id="categoryId" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 outline-none"></select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Product er Ojon (Weight)</label>
+                            <select id="weightId" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 outline-none text-sm"></select>
+                            <p class="text-xs text-gray-400 mt-1">*Meesho in-house national shipping dhore hisab kora hochhe.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                    <h2 class="text-xl font-semibold mb-4 text-gray-800 border-b pb-2">✂️ Extra Khoroch (Costing)</h2>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Packaging (₹)</label>
+                            <input type="number" id="packagingCost" value="10" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Run Cost (₹)</label>
+                            <input type="number" id="runCost" value="5" title="Print, Tape, Label etc." class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 outline-none">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 bg-pink-50/50">
+                    <h2 class="text-xl font-semibold mb-4 text-pink-800 border-b border-pink-100 pb-2">💰 Target Profit</h2>
+                    
+                    <div class="space-y-4">
+                        <div class="flex bg-gray-100 p-1 rounded-lg">
+                            <button id="btnValue" class="flex-1 py-1.5 text-sm font-medium rounded-md transition bg-white shadow text-pink-600">Taka te (₹)</button>
+                            <button id="btnPercent" class="flex-1 py-1.5 text-sm font-medium rounded-md transition text-gray-500">Percentage (%)</button>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Koto Profit Rakhben?</label>
+                            <div class="relative">
+                                <span id="profitSymbol" class="absolute left-3 top-2.5 text-gray-500">₹</span>
+                                <input type="number" id="profitInput" value="50" class="w-full pl-8 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 outline-none font-bold text-lg">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="lg:col-span-7 space-y-6">
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-gradient-to-br from-pink-500 to-rose-600 rounded-2xl p-6 shadow-lg text-white">
+                        <p class="text-pink-100 text-sm font-medium mb-1">Sothik Bikrir Dam (Selling Price)</p>
+                        <h3 class="text-4xl font-bold" id="resSellingPrice">₹0</h3>
+                        <p class="text-xs mt-2 text-pink-200">Customer ei dam ti dekhbe ar pay korbe.</p>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl p-6 shadow-lg text-white">
+                        <p class="text-green-100 text-sm font-medium mb-1">Bank Settlement (Hate Paben)</p>
+                        <h3 class="text-4xl font-bold" id="resBankSettlement">₹0.00</h3>
+                        <p class="text-xs mt-2 text-green-200">Meesho apnar bank e ei taka pathabe.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                    <h2 class="text-xl font-semibold mb-4 text-gray-800">📊 Taka Kothay Katche? (Breakdown)</h2>
+                    
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                            <span class="text-gray-600">Apnar Total Kenar Khoroch (Base Cost)</span>
+                            <span class="font-semibold text-gray-800" id="resBaseCost">₹0.00</span>
+                        </div>
+
+                        <div class="flex justify-between items-center p-3 border border-gray-100 rounded-lg">
+                            <div class="flex flex-col">
+                                <span class="text-gray-600">Meesho Commission (Fixed)</span>
+                                <span class="text-xs text-gray-400">0% Commission Model</span>
+                            </div>
+                            <span class="font-semibold text-gray-800">₹0.00</span>
+                        </div>
+
+                        <div class="flex justify-between items-center p-3 border border-gray-100 rounded-lg">
+                            <div class="flex flex-col">
+                                <span class="text-gray-600">Shipping Fee (Sorboccho)</span>
+                                <span class="text-xs text-gray-400" id="resWeightName">Weight: Upto 500g</span>
+                            </div>
+                            <span class="font-semibold text-red-500" id="resShipping">- ₹0.00</span>
+                        </div>
+
+                        <div class="flex justify-between items-center p-3 border border-gray-100 rounded-lg">
+                            <span class="text-gray-600">GST on Shipping (18%)</span>
+                            <span class="font-semibold text-red-500" id="resShippingGst">- ₹0.00</span>
+                        </div>
+
+                        <div class="flex justify-between items-center p-3 border border-gray-100 rounded-lg">
+                            <div class="flex flex-col">
+                                <span class="text-gray-600" id="resProductGstLabel">Product GST (5%)</span>
+                                <span class="text-xs text-gray-400">Apnake govt ke dite hobe</span>
+                            </div>
+                            <span class="font-semibold text-orange-500" id="resProductGst">- ₹0.00</span>
+                        </div>
+
+                        <div class="flex justify-between items-center p-3 border border-gray-100 rounded-lg">
+                            <div class="flex flex-col">
+                                <span class="text-gray-600">TCS (1%) + TDS (1%)</span>
+                                <span class="text-xs text-gray-400">Taxable value er upor</span>
+                            </div>
+                            <span class="font-semibold text-orange-500" id="resTaxes">- ₹0.00</span>
+                        </div>
+
+                        <div class="border-t border-gray-200 pt-3 mt-4 flex justify-between items-center">
+                            <span class="text-lg font-bold text-gray-800">Apnar Actual Net Profit</span>
+                            <span class="text-2xl font-bold text-green-600" id="resNetProfit">₹0.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-orange-50 rounded-2xl p-6 shadow-sm border border-orange-100">
+                    <h2 class="text-lg font-semibold mb-4 text-orange-800 flex items-center gap-2">
+                        ⚠️ Returns Risk (Ai Category te)
+                    </h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-white p-4 rounded-xl border border-orange-100">
+                            <div class="text-orange-600 font-bold mb-1" id="resRtoLabel">RTO (Courier Return) ~ 0%</div>
+                            <p class="text-sm text-gray-600 mb-2">Customer delivery neyni.</p>
+                            <div class="bg-orange-50 p-2 rounded text-sm font-medium text-orange-800">
+                                Loss per RTO: <span id="resRtoLoss">₹0.00</span> <br/>
+                                <span class="text-xs text-gray-500">(Shudhu Packaging & Run cost. Meesho shipping kate na.)</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-xl border border-orange-100">
+                            <div class="text-red-600 font-bold mb-1" id="resDtoLabel">DTO (Customer Return) ~ 0%</div>
+                            <p class="text-sm text-gray-600 mb-2">Customer receive kore return koreche.</p>
+                            <div class="bg-red-50 p-2 rounded text-sm font-medium text-red-800">
+                                Loss per DTO: <span id="resDtoLoss">₹0.00</span> <br/>
+                                <span class="text-xs text-gray-500">(Forward + Reverse Shipping + Pack Cost.)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-xs text-orange-600 mt-4 text-center">
+                        *Pro tip: Apnar net profit theke ei returns er average loss minus kore original profit margin hisab korben.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data
+        const categories = [
+            { id: 'apparel_under_1000', name: 'Jamakapor (Apparel < ₹1000)', gst: 5, rto: 15, dto: 10 },
+            { id: 'apparel_above_1000', name: 'Jamakapor (Apparel > ₹1000)', gst: 12, rto: 15, dto: 10 },
+            { id: 'electronics', name: 'Elektroniks (Electronics & Gadgets)', gst: 18, rto: 10, dto: 5 },
+            { id: 'home_kitchen', name: 'Ghor o Rannaghor (Home & Kitchen)', gst: 12, rto: 12, dto: 8 },
+            { id: 'beauty', name: 'Sajgoj (Beauty & Makeup)', gst: 18, rto: 8, dto: 5 },
+            { id: 'jewellery', name: 'Gohona (Jewellery)', gst: 3, rto: 20, dto: 12 },
+            { id: 'shoes', name: 'Juto (Footwear)', gst: 12, rto: 18, dto: 15 },
+            { id: 'others', name: 'Onnanno (Others)', gst: 18, rto: 12, dto: 8 }
+        ];
+
+        const weightSlabs = [
+            { id: 'upto_500g', name: 'Upto 500g', fee: 85 },
+            { id: '500g_to_1kg', name: '500g - 1kg', fee: 145 },
+            { id: '1kg_to_1.5kg', name: '1kg - 1.5kg', fee: 205 },
+            { id: '1.5kg_to_2kg', name: '1.5kg - 2kg', fee: 265 }
+        ];
+
+        // State variables
+        let profitType = 'value';
+
+        // DOM Elements
+        const elPurchasePrice = document.getElementById('purchasePrice');
+        const elCategoryId = document.getElementById('categoryId');
+        const elWeightId = document.getElementById('weightId');
+        const elPackagingCost = document.getElementById('packagingCost');
+        const elRunCost = document.getElementById('runCost');
+        const elProfitInput = document.getElementById('profitInput');
+        const btnValue = document.getElementById('btnValue');
+        const btnPercent = document.getElementById('btnPercent');
+        const profitSymbol = document.getElementById('profitSymbol');
+
+        // Populate Dropdowns
+        categories.forEach(c => {
+            const option = document.createElement('option');
+            option.value = c.id;
+            option.textContent = `${c.name} - ${c.gst}% GST`;
+            elCategoryId.appendChild(option);
+        });
+
+        weightSlabs.forEach(w => {
+            const option = document.createElement('option');
+            option.value = w.id;
+            option.textContent = `${w.name} (Max Sorboccho Charge: ₹${w.fee})`;
+            elWeightId.appendChild(option);
+        });
+
+        // Event Listeners
+        const inputs = [elPurchasePrice, elCategoryId, elWeightId, elPackagingCost, elRunCost, elProfitInput];
+        inputs.forEach(input => input.addEventListener('input', calculateAll));
+
+        btnValue.addEventListener('click', () => {
+            profitType = 'value';
+            updateProfitButtons();
+            calculateAll();
+        });
+
+        btnPercent.addEventListener('click', () => {
+            profitType = 'percent';
+            updateProfitButtons();
+            calculateAll();
+        });
+
+        function updateProfitButtons() {
+            if (profitType === 'value') {
+                btnValue.className = 'flex-1 py-1.5 text-sm font-medium rounded-md transition bg-white shadow text-pink-600';
+                btnPercent.className = 'flex-1 py-1.5 text-sm font-medium rounded-md transition text-gray-500';
+                profitSymbol.textContent = '₹';
+            } else {
+                btnValue.className = 'flex-1 py-1.5 text-sm font-medium rounded-md transition text-gray-500';
+                btnPercent.className = 'flex-1 py-1.5 text-sm font-medium rounded-md transition bg-white shadow text-pink-600';
+                profitSymbol.textContent = '%';
+            }
+        }
+
+        // Calculation Logic
+        function calculateAll() {
+            const bp = parseFloat(elPurchasePrice.value) || 0;
+            const pc = parseFloat(elPackagingCost.value) || 0;
+            const rc = parseFloat(elRunCost.value) || 0;
+            const targetP = parseFloat(elProfitInput.value) || 0;
+
+            const categoryData = categories.find(c => c.id === elCategoryId.value) || categories[0];
+            const gstP = categoryData.gst / 100;
+
+            const weightData = weightSlabs.find(w => w.id === elWeightId.value) || weightSlabs[0];
+            const shippingRate = weightData.fee;
+
+            const gstS = shippingRate * 0.18;
+            const md = shippingRate + gstS;
+            const baseCost = bp + pc + rc;
+
+            let sp = 0;
+
+            if (profitType === 'value') {
+                sp = (targetP + md + baseCost) * (1 + gstP) / 0.98;
+            } else {
+                const margin = targetP / 100;
+                const denominator = (0.98 / (1 + gstP)) - margin;
+                if (denominator > 0) {
+                    sp = (md + baseCost) / denominator;
+                } else {
+                    sp = 0;
+                }
+            }
+
+            const spRounded = Math.ceil(sp);
+
+            const tv = spRounded / (1 + gstP);
+            const productGstAmount = spRounded - tv;
+            const tcsAmount = tv * 0.01;
+            const tdsAmount = tv * 0.01;
+
+            const bankSettlement = spRounded - md - tcsAmount - tdsAmount;
+            const realProfit = bankSettlement - baseCost - productGstAmount;
+
+            const dtoLoss = (shippingRate * 2 * 1.18) + pc + rc;
+            const rtoLoss = pc + rc;
+
+            // Update UI
+            document.getElementById('resSellingPrice').textContent = `₹${spRounded}`;
+            document.getElementById('resBankSettlement').textContent = `₹${bankSettlement.toFixed(2)}`;
+            document.getElementById('resBaseCost').textContent = `₹${baseCost.toFixed(2)}`;
+            
+            document.getElementById('resWeightName').textContent = `Weight: ${weightData.name}`;
+            document.getElementById('resShipping').textContent = `- ₹${shippingRate.toFixed(2)}`;
+            document.getElementById('resShippingGst').textContent = `- ₹${gstS.toFixed(2)}`;
+            
+            document.getElementById('resProductGstLabel').textContent = `Product GST (${categoryData.gst}%)`;
+            document.getElementById('resProductGst').textContent = `- ₹${productGstAmount.toFixed(2)}`;
+            
+            document.getElementById('resTaxes').textContent = `- ₹${(tcsAmount + tdsAmount).toFixed(2)}`;
+            document.getElementById('resNetProfit').textContent = `₹${realProfit.toFixed(2)}`;
+            
+            document.getElementById('resRtoLabel').textContent = `RTO (Courier Return) ~ ${categoryData.rto}%`;
+            document.getElementById('resRtoLoss').textContent = `₹${rtoLoss.toFixed(2)}`;
+            
+            document.getElementById('resDtoLabel').textContent = `DTO (Customer Return) ~ ${categoryData.dto}%`;
+            document.getElementById('resDtoLoss').textContent = `₹${dtoLoss.toFixed(2)}`;
+        }
+
+        // Initialize on load
+        calculateAll();
+    </script>
+</body>
+</html>
